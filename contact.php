@@ -1,46 +1,53 @@
 <?php
     /*
-    name
-    email
-    message
+    فیلدهای فرم تماس:
+    name, email, message
     */
-    // Only process POST reqeusts.
+    header('Content-Type: text/plain; charset=utf-8');
+
+    // فقط درخواست‌های POST پردازش می‌شوند.
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
-        // Get the form fields and remove whitespace.
-        $name = strip_tags(trim($_POST["name"]));
-        $name = str_replace(array("\r","\n"),array(" "," "),$name);
-        $email = filter_var(trim($_POST["email"]), FILTER_SANITIZE_EMAIL);
-        $message = trim($_POST["message"]);
+        // دریافت و پاک‌سازی فیلدهای فرم
+        $name = isset($_POST["name"]) ? strip_tags(trim($_POST["name"])) : "";
+        $name = str_replace(array("\r", "\n"), array(" ", " "), $name);
+        $email = isset($_POST["email"]) ? filter_var(trim($_POST["email"]), FILTER_SANITIZE_EMAIL) : "";
+        $message = isset($_POST["message"]) ? trim($_POST["message"]) : "";
 
-        
+        // اعتبارسنجی ورودی‌ها
+        if (empty($name) || empty($message) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            http_response_code(400);
+            echo "لطفاً تمام فیلدها را به درستی تکمیل کرده و یک ایمیل معتبر وارد کنید.";
+            exit;
+        }
 
-        // Set the recipient email address.
-        // FIXME: Update this to your desired email address.
-        $recipient = "example@example.com";
+        // آدرس ایمیل گیرنده را به ایمیل خودتان تغییر دهید
+        $recipient = "info@example.com";
 
-        // Build the email content.
-        $email_content = "Name $name\n";
-        $email_content .= "Email \n$message\n";
-        $email_content .= "Message \n$message\n";
+        // موضوع ایمیل
+        $subject = "پیام جدید از فرم تماس وب‌سایت از طرف $name";
 
-        // Build the email headers.
-        $email_headers = "From: $name <$email>";
+        // متن ایمیل
+        $email_content = "نام و نام خانوادگی: $name\n";
+        $email_content .= "ایمیل: $email\n\n";
+        $email_content .= "متن پیام:\n$message\n";
 
-        // Send the email.
-        if (mail($recipient,  $email_content, $email_headers)) {
-            // Set a 200 (okay) response code.
+        // هدرهای ایمیل با پشتیبانی از UTF-8
+        $email_headers = "MIME-Version: 1.0\r\n";
+        $email_headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
+        $email_headers .= "From: $name <$email>\r\n";
+        $email_headers .= "Reply-To: $email\r\n";
+
+        // ارسال ایمیل
+        if (mail($recipient, $subject, $email_content, $email_headers)) {
             http_response_code(200);
-            echo "Thank You! Your message has been sent.";
+            echo "سپاسگزاریم! پیام شما با موفقیت ارسال شد.";
         } else {
-            // Set a 500 (internal server error) response code.
             http_response_code(500);
-            echo "Oops! Something went wrong ande we couldn't send your message.";
+            echo "متأسفانه خطایی در ارسال پیام رخ داد. لطفاً دوباره تلاش کنید.";
         }
 
     } else {
-        // Not a POST request, set a 403 (forbidden) response code.
         http_response_code(403);
-        echo "There was a problem with your submission, please try again.";
+        echo "مشکلی در ارسال فرم وجود دارد، لطفاً مجدداً تلاش کنید.";
     }
-
 ?>
