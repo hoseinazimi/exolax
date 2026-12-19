@@ -21,7 +21,7 @@
         }
 
         // آدرس ایمیل گیرنده را به ایمیل خودتان تغییر دهید
-        $recipient = "info@example.com";
+        $recipient = "info@digiazimi.ir";
 
         // موضوع ایمیل
         $subject = "پیام جدید از فرم تماس وب‌سایت از طرف $name";
