@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Arka - Persian RTL Stylesheet (راست‌چین‌سازی و فونت فارسی)
+   Font: Vazirmatn (Open Source / Commercial-Safe SIL OFL)
+   ========================================================================== */
+
+/* توصیه برای تایید در راست‌چین و ژاکت: پس از دانلود فایل‌های woff2 فونت وزیرمتن
+   در پوشه assets/fonts/vazirmatn/، خط @import زیر را حذف و بلوک @font-face را فعال کنید */
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+
+/*
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('../fonts/vazirmatn/Vazirmatn-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('../fonts/vazirmatn/Vazirmatn-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('../fonts/vazirmatn/Vazirmatn-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+*/
+
+:root {
+    --body-font: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    --heading-font: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+}
+
+html[dir="rtl"],
+html[dir="rtl"] body {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif !important;
+    overflow-x: hidden;
+}
+
+/* جلوگیری از جدا شدن حروف فارسی */
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] h5,
+html[dir="rtl"] h6,
+html[dir="rtl"] p,
+html[dir="rtl"] a,
+html[dir="rtl"] span,
+html[dir="rtl"] li,
+html[dir="rtl"] button,
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+    font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    letter-spacing: 0 !important;
+}
+
+/* حفظ آیکون‌های FontAwesome و Icomoon */
+html[dir="rtl"] .fa,
+html[dir="rtl"] .fas,
+html[dir="rtl"] .far,
+html[dir="rtl"] .fab,
+html[dir="rtl"] .fal,
+html[dir="rtl"] .fat,
+html[dir="rtl"] .fa-solid,
+html[dir="rtl"] .fa-regular,
+html[dir="rtl"] .fa-brands,
+html[dir="rtl"] .fa-light,
+html[dir="rtl"] [class^="icon-"],
+html[dir="rtl"] [class*=" icon-"] {
+    font-family: "Font Awesome 6 Pro", "Font Awesome 6 Free", "Font Awesome 6 Brands", "icomoon" !important;
+}
+
+/* بهبود خوانایی تایپوگرافی فارسی */
+html[dir="rtl"] p {
+    line-height: 1.9;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3 {
+    line-height: 1.4;
+}
+
+/* جلوگیری از برعکس شدن حروف انگلیسی در پری‌لودر */
+html[dir="rtl"] .preloader .txt-loading {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+/* قرینه‌سازی آیکون‌های جهت‌دار */
+html[dir="rtl"] .fa-arrow-right::before,
+html[dir="rtl"] .fa-long-arrow-right::before,
+html[dir="rtl"] .fa-chevron-right::before,
+html[dir="rtl"] .fa-angle-right::before,
+html[dir="rtl"] .fa-arrow-up-right::before {
+    display: inline-block;
+    transform: scaleX(-1);
+}
+
+html[dir="rtl"] .fa-arrow-left::before,
+html[dir="rtl"] .fa-long-arrow-left::before,
+html[dir="rtl"] .fa-chevron-left::before,
+html[dir="rtl"] .fa-angle-left::before {
+    display: inline-block;
+    transform: scaleX(-1);
+}
+
+/* فیلدهای عددی، ایمیل و تلفن به صورت چپ‌چین */
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] .ltr-text {
+    direction: ltr;
+    text-align: right;
+}
+
+html[dir="rtl"] a[href^="tel:"],
+html[dir="rtl"] a[href^="mailto:"] {
+    direction: ltr;
+    display: inline-block;
+}
+
+/* اصلاح منوهای کشویی و ساب‌منو */
+html[dir="rtl"] .main-menu ul li .submenu {
+    left: auto;
+    right: 0;
+    text-align: right;
+}
+
+html[dir="rtl"] .main-menu ul li .submenu li .submenu {
+    left: auto;
+    right: 100%;
+}
+
+/* اصلاح Offcanvas / منوی موبایل */
+html[dir="rtl"] .offcanvas__info {
+    right: auto;
+    left: 0;
+    transform: translateX(-100%);
+}
+
+html[dir="rtl"] .offcanvas__info.info-open {
+    transform: translateX(0);
+}
+
+/* اصلاح دکمه بازگشت به بالا */
+html[dir="rtl"] .back-to-top {
+    right: auto;
+    left: 30px;
+}
+
+/* اصلاح Nice Select */
+html[dir="rtl"] .nice-select {
+    text-align: right !important;
+    padding-left: 30px;
+    padding-right: 18px;
+}
+
+html[dir="rtl"] .nice-select:after {
+    right: auto;
+    left: 12px;
+}
+
+html[dir="rtl"] .nice-select .option {
+    text-align: right;
+    padding-left: 29px;
+    padding-right: 18px;
+}
+
+/* اصلاح تراز متن بوت‌استرپ */
+html[dir="rtl"] .text-start {
+    text-align: right !important;
+}
+
+html[dir="rtl"] .text-end {
+    text-align: left !important;
+}
+
+/* حفظ جهت استاندارد اسلایدرهای Swiper در حالت RTL */
+html[dir="rtl"] .swiper {
+    direction: rtl;
+}
