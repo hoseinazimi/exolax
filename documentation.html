@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>راهنمای نصب و ویرایش قالب اکسولکس (Exolax)</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --border: #334155;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Vazirmatn', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.9;
+        }
+        .container { max-width: 960px; margin: 0 auto; padding: 40px 20px; }
+        header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+        h1 { margin: 0 0 8px; font-size: 28px; color: #fff; }
+        h2 { color: var(--accent); margin-top: 0; font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+        }
+        code, pre {
+            font-family: Consolas, monospace;
+            direction: ltr;
+            text-align: left;
+            background: #0b1220;
+            border-radius: 8px;
+        }
+        code { padding: 2px 7px; color: #7dd3fc; font-size: 0.9em; }
+        pre { padding: 16px; overflow-x: auto; border: 1px solid var(--border); color: #cbd5e1; }
+        ul, ol { padding-right: 22px; }
+        li { margin-bottom: 8px; }
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 13px;
+            margin-left: 8px;
+        }
+        footer { text-align: center; color: var(--muted); font-size: 14px; margin-top: 32px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <span class="badge">نسخه ۱.۰ فارسی و راست‌چین</span>
+            <span class="badge">HTML5 / Bootstrap 5</span>
+            <h1>مستندات و راهنمای استفاده از قالب اکسولکس (Exolax)</h1>
+            <p style="color: var(--muted); margin: 0;">قالب HTML چندمنظوره آژانس خلاقیت، طراحی وب، بازاریابی دیجیتال، استارتاپ هوش مصنوعی و نمونه‌کار شخصی</p>
+        </header>
+
+        <section>
+            <h2>۱. ساختار پوشه‌ها و فایل‌ها</h2>
+            <p>تمام صفحات HTML در ریشه پروژه قرار دارند و استایل اختصاصی راست‌چین در مسیر <code>assets/css/rtl.css</code> لینک شده است:</p>
+            <pre>exolax/
+├── index.html ... index-5-dark.html   (۱۰ صفحه اصلی در حالت روشن و تیره)
+├── about.html, service.html, project.html, team.html, pricing.html
+├── news.html, news-grid.html, news-details.html, faq.html, contact.html, 404.html
+├── contact.php                        (اسکریپت ارسال فرم تماس با پشتیبانی UTF-8)
+├── documentation.html                 (همین راهنما)
+└── assets/
+    ├── css/
+    │   ├── bootstrap.min.css
+    │   ├── main.css
+    │   └── rtl.css                    (استایل کامل راست‌چین و فونت فارسی)
+    ├── fonts/vazirmatn/               (محل قرارگیری فایل‌های لوکال فونت وزیرمتن)
+    ├── img/                           (تصاویر قالب)
+    └── js/                            (فایل‌های جاوااسکریپت و انیمیشن‌ها)</pre>
+        </section>
+
+        <section>
+            <h2>۲. تنظیم و لوکال‌سازی فونت فارسی</h2>
+            <p>این قالب به صورت پیش‌فرض از فونت آزاد و استاندارد <strong>وزیرمتن (Vazirmatn)</strong> استفاده می‌کند که دارای لایسنس SIL OFL بوده و برای پروژه‌های تجاری کاملاً مجاز است.</p>
+            <ol>
+                <li>فایل‌های <code>Vazirmatn-Regular.woff2</code>، <code>Vazirmatn-Medium.woff2</code> و <code>Vazirmatn-Bold.woff2</code> را در پوشه <code>assets/fonts/vazirmatn/</code> قرار دهید.</li>
+                <li>فایل <code>assets/css/rtl.css</code> را باز کنید، خط <code>@import</code> ابتدایی را حذف کرده و بخش <code>@font-face</code> کامنت‌شده را از حالت کامنت خارج کنید.</li>
+                <li>برای تغییر فونت به هر فونت دلخواه دیگر، تنها کافی است متغیرهای <code>--body-font</code> و <code>--heading-font</code> را در بالای فایل <code>rtl.css</code> ویرایش کنید.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>۳. شخصی‌سازی رنگ‌ها و لوگو</h2>
+            <ul>
+                <li><strong>تغییر لوگو:</strong> تصویر لوگو را در مسیر <code>assets/img/logo/</code> جایگزین کرده یا آدرس تگ <code>&lt;img&gt;</code> داخل بخش <code>.header-logo</code> را تغییر دهید.</li>
+                <li><strong>تغییر رنگ‌های اصلی:</strong> فایل <code>assets/css/color.css</code> یا متغیرهای رنگی در <code>assets/css/main.css</code> را ویرایش کنید.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>۴. راه‌اندازی فرم تماس (contact.php)</h2>
+            <p>فایل <code>contact.php</code> به صورت کامل فارسی‌سازی شده و از رمزگذاری <code>UTF-8</code> پشتیبانی می‌کند. برای دریافت پیام‌ها، فایل <code>contact.php</code> را باز کرده و ایمیل خود را جایگزین خط زیر کنید:</p>
+            <pre>$recipient = "info@yourdomain.ir";</pre>
+        </section>
+
+        <section>
+            <h2>۵. نکات فنی اسکریپت‌ها در حالت راست‌چین</h2>
+            <ul>
+                <li><strong>اسلایدر Swiper:</strong> به لطف ویژگی <code>dir="rtl"</code> روی تگ <code>&lt;html&gt;</code>، کتابخانه Swiper به صورت خودکار جهت اسلایدها را راست‌چین می‌کند.</li>
+                <li><strong>انیمیشن GSAP SplitText:</strong> در صورت استفاده از <code>gsap-split-text.js</code> برای تیترهای فارسی، در فایل <code>assets/js/customer-gsap-animation.js</code> مقدار <code>type</code> را روی <code>"words"</code> یا <code>"lines"</code> تنظیم کنید تا حروف فارسی از هم جدا نشوند.</li>
+            </ul>
+        </section>
+
+        <footer>
+            طراحی و فارسی‌سازی استاندارد قالب اکسولکس (Exolax) — تمامی حقوق محفوظ است.
+        </footer>
+    </div>
+</body>
+</html>
